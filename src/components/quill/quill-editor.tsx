@@ -244,7 +244,7 @@ export function QuillEditor({
     <main className={styles.page + (focusMode ? " " + styles.focused : "")}>
       {!focusMode && (
         <header className={styles.topbar}>
-          <Link className={styles.brand} href="/" aria-label="Back to worlds">v</Link>
+          <Link className={styles.brand} href="/" onClick={guardNavigation} aria-label="Back to worlds">v</Link>
           <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
             <Link href={"/worlds/" + encodeURIComponent(worldSlug)} onClick={guardNavigation}>World</Link>
             <span>/</span>

@@ -174,7 +174,9 @@ fn validate_project(input: &CreateProjectInput) -> Result<(String, String, Strin
         "Story titles must contain 1–120 characters.",
     )?;
     if input.description.chars().count() > MAX_DESCRIPTION {
-        return Err(ApiError::bad_request("Story descriptions are limited to 2,000 characters."));
+        return Err(ApiError::bad_request(
+            "Story descriptions are limited to 2,000 characters.",
+        ));
     }
     let chapter_title = normalized_name(
         input.first_chapter_title.as_deref().unwrap_or("Chapter 1"),
@@ -185,9 +187,15 @@ fn validate_project(input: &CreateProjectInput) -> Result<(String, String, Strin
 }
 
 fn validate_draft(name: &str, body: &str) -> Result<String, ApiError> {
-    let name = normalized_name(name, MAX_DRAFT_NAME, "Draft names must contain 1–80 characters.")?;
+    let name = normalized_name(
+        name,
+        MAX_DRAFT_NAME,
+        "Draft names must contain 1–80 characters.",
+    )?;
     if body.chars().count() > MAX_DRAFT_BODY {
-        return Err(ApiError::bad_request("Drafts are limited to 500,000 characters."));
+        return Err(ApiError::bad_request(
+            "Drafts are limited to 500,000 characters.",
+        ));
     }
     Ok(name)
 }
@@ -225,13 +233,15 @@ pub async fn list_projects(
 
     Ok(rows
         .into_iter()
-        .map(|(id, name, description, chapter_count, updated_at)| QuillProjectSummary {
-            id,
-            name,
-            description,
-            chapter_count,
-            updated_at,
-        })
+        .map(
+            |(id, name, description, chapter_count, updated_at)| QuillProjectSummary {
+                id,
+                name,
+                description,
+                chapter_count,
+                updated_at,
+            },
+        )
         .collect())
 }
 
@@ -315,7 +325,10 @@ pub async fn get_project(
     .fetch_all(pool)
     .await?;
 
-    let chapter_ids = chapter_rows.iter().map(|chapter| chapter.id).collect::<Vec<_>>();
+    let chapter_ids = chapter_rows
+        .iter()
+        .map(|chapter| chapter.id)
+        .collect::<Vec<_>>();
     let draft_rows = sqlx::query_as::<_, DraftSummaryRow>(
         "SELECT id, chapter_id, name, version, body, updated_at
          FROM quill_drafts
@@ -587,7 +600,9 @@ pub async fn update_draft(
     let world_id = world_id(pool, account_id, slug, true).await?;
     let name = validate_draft(&input.name, &input.body)?;
     if input.expected_version < 1 {
-        return Err(ApiError::bad_request("The expected draft version is invalid."));
+        return Err(ApiError::bad_request(
+            "The expected draft version is invalid.",
+        ));
     }
 
     let mut tx = pool.begin().await?;
@@ -609,13 +624,7 @@ pub async fn update_draft(
 
     if current.1 != name || current.2 != input.body {
         save_revision(
-            &mut tx,
-            world_id,
-            draft_id,
-            current.3,
-            &current.1,
-            &current.2,
-            account_id,
+            &mut tx, world_id, draft_id, current.3, &current.1, &current.2, account_id,
         )
         .await?;
         sqlx::query(
@@ -655,14 +664,12 @@ pub async fn list_revisions(
     draft_id: Uuid,
 ) -> Result<Vec<QuillDraftRevision>, ApiError> {
     let world_id = world_id(pool, account_id, slug, false).await?;
-    sqlx::query(
-        "SELECT id FROM quill_drafts WHERE world_id = $1 AND id = $2",
-    )
-    .bind(world_id)
-    .bind(draft_id)
-    .fetch_optional(pool)
-    .await?
-    .ok_or_else(ApiError::not_found)?;
+    sqlx::query("SELECT id FROM quill_drafts WHERE world_id = $1 AND id = $2")
+        .bind(world_id)
+        .bind(draft_id)
+        .fetch_optional(pool)
+        .await?
+        .ok_or_else(ApiError::not_found)?;
 
     let rows = sqlx::query(
         "SELECT version, snapshot, created_at
@@ -752,13 +759,7 @@ pub async fn restore_revision(
     let name = validate_draft(name, body)?;
 
     save_revision(
-        &mut tx,
-        world_id,
-        draft_id,
-        current.3,
-        &current.1,
-        &current.2,
-        account_id,
+        &mut tx, world_id, draft_id, current.3, &current.1, &current.2, account_id,
     )
     .await?;
     sqlx::query(
@@ -784,7 +785,10 @@ mod tests {
 
     #[test]
     fn text_validation_trims_names_and_counts_words() {
-        assert_eq!(normalized_name("  Chapter One ", 120, "invalid").unwrap(), "Chapter One");
+        assert_eq!(
+            normalized_name("  Chapter One ", 120, "invalid").unwrap(),
+            "Chapter One"
+        );
         assert!(normalized_name(" ", 120, "invalid").is_err());
         assert_eq!(word_count("  Two\nwords   and one\tmore "), 5);
     }

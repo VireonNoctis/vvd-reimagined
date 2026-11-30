@@ -180,7 +180,11 @@ async fn quill_projects_keep_drafts_isolated_and_restore_revisions_safely() {
         .await
         .expect("the pre-restore state remains recoverable");
     assert_eq!(remaining_revisions.len(), 2);
-    assert!(remaining_revisions.iter().any(|revision| revision.version == 2));
+    assert!(
+        remaining_revisions
+            .iter()
+            .any(|revision| revision.version == 2)
+    );
 
     sqlx::query("DELETE FROM worlds WHERE id = $1")
         .bind(world_id)
