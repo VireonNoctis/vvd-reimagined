@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="700" viewBox="0 0 1280 700" role="img" aria-labelledby="title description">
+  <title id="title">Quill request path and persisted records</title>
+  <desc id="description">A writing request passes from the Quill editor through the same-origin Next.js proxy and Rust API into PostgreSQL. The database stores a story project, ordered chapters, independent drafts and bounded revision snapshots.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#777f72"/></marker>
+    <marker id="arrow-active" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#5d6a56"/></marker>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="0.7" fill="#242923" opacity=".08"/></pattern>
+  </defs>
+  <rect width="1280" height="700" fill="#f4f3ef"/>
+  <rect width="1280" height="700" fill="url(#grid)"/>
+  <text x="48" y="58" fill="#242923" font-family="Georgia,serif" font-size="30">Quill persistence boundary</text>
+  <text x="48" y="84" fill="#697164" font-family="system-ui,sans-serif" font-size="11">A bounded write path · authenticated reads · optimistic draft versions</text>
+  <g fill="none" stroke="#deded5" stroke-width="1">
+    <rect x="48" y="122" width="250" height="260" rx="8"/>
+    <rect x="362" y="122" width="250" height="260" rx="8"/>
+    <rect x="676" y="122" width="250" height="260" rx="8"/>
+    <rect x="990" y="122" width="242" height="430" rx="8"/>
+  </g>
+  <g font-family="ui-monospace,monospace" font-size="8" letter-spacing="1.5" fill="#697164">
+    <text x="64" y="148">01 / CLIENT</text>
+    <text x="378" y="148">02 / SAME-ORIGIN</text>
+    <text x="692" y="148">03 / SERVICE</text>
+    <text x="1006" y="148">04 / POSTGRESQL</text>
+  </g>
+  <g fill="none" stroke="#777f72" stroke-width="1.2" marker-end="url(#arrow)">
+    <path d="M278 248 H362"/>
+    <path d="M592 248 H676"/>
+  </g>
+  <path d="M906 248 H990" fill="none" stroke="#5d6a56" stroke-width="1.5" marker-end="url(#arrow-active)"/>
+  <g fill="#697164" font-family="ui-monospace,monospace" font-size="8" text-anchor="middle">
+    <text x="320" y="232">HTTPS</text>
+    <text x="634" y="232">session</text>
+    <text x="948" y="232">transaction</text>
+  </g>
+  <g>
+    <rect x="64" y="184" width="218" height="126" rx="6" fill="#fbfaf7" stroke="#cfd2c8"/>
+    <text x="82" y="212" fill="#242923" font-family="Georgia,serif" font-size="19">Quill editor</text>
+    <text x="82" y="238" fill="#697164" font-family="system-ui,sans-serif" font-size="10">Chapter and draft selection</text>
+    <text x="82" y="256" fill="#697164" font-family="system-ui,sans-serif" font-size="10">Plain-text writing surface</text>
+    <text x="82" y="284" fill="#697164" font-family="ui-monospace,monospace" font-size="8">EXPLICIT SAVE · VERSION TOKEN</text>
+    <rect x="378" y="184" width="218" height="126" rx="6" fill="#fbfaf7" stroke="#cfd2c8"/>
+    <text x="396" y="212" fill="#242923" font-family="Georgia,serif" font-size="19">Next.js proxy</text>
+    <text x="396" y="238" fill="#697164" font-family="system-ui,sans-serif" font-size="10">Forwards the session cookie</text>
+    <text x="396" y="256" fill="#697164" font-family="system-ui,sans-serif" font-size="10">Keeps API calls same-origin</text>
+    <text x="396" y="284" fill="#697164" font-family="ui-monospace,monospace" font-size="8">NO BROWSER-HELD API SECRET</text>
+    <rect x="692" y="184" width="218" height="126" rx="6" fill="#fbfaf7" stroke="#5d6a56" stroke-width="1.5"/>
+    <text x="710" y="212" fill="#242923" font-family="Georgia,serif" font-size="19">Quill service</text>
+    <text x="710" y="238" fill="#697164" font-family="system-ui,sans-serif" font-size="10">World role + origin checks</text>
+    <text x="710" y="256" fill="#697164" font-family="system-ui,sans-serif" font-size="10">Row lock + expected version</text>
+    <text x="710" y="284" fill="#5d6a56" font-family="ui-monospace,monospace" font-size="8">STALE WRITE → HTTP 409</text>
+  </g>
+  <g fill="none" stroke="#777f72" stroke-width="1"><path d="M1111 240 V264"/><path d="M1111 326 V350"/><path d="M1111 412 V436"/></g>
+  <g>
+    <rect x="1010" y="184" width="202" height="56" rx="5" fill="#fbfaf7" stroke="#cfd2c8"/>
+    <text x="1026" y="207" fill="#242923" font-family="system-ui,sans-serif" font-size="12" font-weight="650">Story project</text>
+    <text x="1026" y="225" fill="#697164" font-family="ui-monospace,monospace" font-size="8">world_id · project_id</text>
+    <rect x="1010" y="264" width="202" height="62" rx="5" fill="#fbfaf7" stroke="#cfd2c8"/>
+    <text x="1026" y="289" fill="#242923" font-family="system-ui,sans-serif" font-size="12" font-weight="650">Chapters</text>
+    <text x="1026" y="307" fill="#697164" font-family="ui-monospace,monospace" font-size="8">stable id · ordered position</text>
+    <rect x="1010" y="350" width="202" height="62" rx="5" fill="#f0f2ec" stroke="#5d6a56" stroke-width="1.5"/>
+    <text x="1026" y="375" fill="#43513c" font-family="system-ui,sans-serif" font-size="12" font-weight="700">Drafts</text>
+    <text x="1026" y="393" fill="#687660" font-family="ui-monospace,monospace" font-size="8">body · name · version</text>
+    <rect x="1010" y="436" width="202" height="62" rx="5" fill="#fbfaf7" stroke="#cfd2c8"/>
+    <text x="1026" y="461" fill="#242923" font-family="system-ui,sans-serif" font-size="12" font-weight="650">Revision snapshots</text>
+    <text x="1026" y="479" fill="#697164" font-family="ui-monospace,monospace" font-size="8">prior state · latest 100</text>
+  </g>
+  <path d="M48 424 H926" fill="none" stroke="#deded5" stroke-width="1"/>
+  <text x="48" y="456" fill="#242923" font-family="Georgia,serif" font-size="20">Write contract</text>
+  <g fill="#697164" font-family="system-ui,sans-serif" font-size="10">
+    <text x="48" y="482">1. Reads require world membership; changes require an editor-or-owner role.</text>
+    <text x="48" y="504">2. A draft save must match the version the writer opened.</text>
+    <text x="48" y="526">3. The previous state is committed before the new version is accepted.</text>
+    <text x="48" y="548">4. Restore appends a new version; it does not erase the selected history entry.</text>
+  </g>
+  <g fill="#697164" font-family="ui-monospace,monospace" font-size="8">
+    <text x="48" y="636">RECONSTRUCTION IMPLEMENTATION · NOT A CLAIM ABOUT VVD'S PRIVATE INFRASTRUCTURE</text>
+    <text x="48" y="654">PLAIN TEXT ONLY · RICH TEXT, COLLABORATION, AUDIO AND PUBLISHING REMAIN OPEN</text>
+  </g>
+  <text x="1232" y="654" fill="#697164" font-family="ui-monospace,monospace" font-size="8" text-anchor="end">VVD / QUILL</text>
+</svg>

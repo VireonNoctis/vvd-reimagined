@@ -20,11 +20,12 @@ Research baseline: 10 November 2026. [Official YouTube tutorial research](docs/Y
 - Private Gallery foundation with signed S3-compatible transfers and server-side validation.
 - WebGL World Graph with typed-reference and inferred-mention edges, filters and evidence excerpts.
 - Persisted Map, Relation Tree, Canvas and Timeline first implementations with same-world validation and optimistic saves.
+- Quill story/chapter/draft persistence with isolated named drafts, version-checked plain-text saves and bounded revision restore.
 - CI for frontend, Rust, PostgreSQL integration and repository checks.
 
 ## Not implemented yet
 
-Email verification/recovery, MFA, multi-user collaboration, Quill, advanced visual-tool parity, Trade Routes, Workshop, Wiki publishing, billing, account export/deletion, operational audit/backup/restore and independent production security review remain open. Current authentication/security is a hardening baseline, not a certification.
+Email verification/recovery, MFA, multi-user collaboration, Quill rich-text/context/audio/publishing parity, advanced visual-tool parity, Trade Routes, Workshop, Wiki publishing, billing, account export/deletion, operational audit/backup/restore and independent production security review remain open. The first Quill plain-text project/chapter/draft and revision slice is implemented; see [Quill](docs/QUILL.md). Current authentication/security is a hardening baseline, not a certification.
 
 ## Documentation
 

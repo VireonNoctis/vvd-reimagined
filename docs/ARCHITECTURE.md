@@ -108,6 +108,7 @@ Search should index names, aliases, searchable text and selected typed fields. S
 - **Document service:** stable identities, names, slugs and type registration.
 - **Typed content service:** type-specific validation and operations.
 - **Project service:** app instances and their app-owned documents.
+- **Quill service:** world-scoped story/chapter/draft lifecycle, version-checked writes and bounded revision snapshots; rich-text and publication services remain separate follow-on work.
 - **Tool registry:** manifests, codecs, versions, grants and installations.
 - **Collaboration service:** shared updates, snapshots and ephemeral presence.
 - **Media service:** upload policy, metadata, transformations and private object access.

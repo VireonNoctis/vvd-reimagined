@@ -31,6 +31,10 @@ use crate::{
         MediaUploadTicket, MoveDocumentInput, RegisterInput, SecurityEventSummary, SessionSummary,
         VisualToolCreateInput, VisualToolDocument, VisualToolUpdateInput, WorldCreateInput,
     },
+    quill::{
+        self, CreateChapterInput, CreateDraftInput, CreateProjectInput, RestoreDraftInput,
+        UpdateDraftInput,
+    },
     store,
 };
 
@@ -306,6 +310,25 @@ pub fn router(state: AppState) -> Router {
         .route("/v1/auth/password", patch(change_password))
         .route("/v1/worlds", get(list_worlds).post(create_world))
         .route("/v1/worlds/{slug}", get(get_world))
+        .route(
+            "/v1/worlds/{slug}/quill/projects",
+            get(list_quill_projects).post(create_quill_project),
+        )
+        .route("/v1/worlds/{slug}/quill/projects/{project_id}", get(get_quill_project))
+        .route("/v1/worlds/{slug}/quill/projects/{project_id}/chapters", post(create_quill_chapter))
+        .route(
+            "/v1/worlds/{slug}/quill/projects/{project_id}/chapters/{chapter_id}/drafts",
+            post(create_quill_draft),
+        )
+        .route(
+            "/v1/worlds/{slug}/quill/drafts/{draft_id}",
+            get(get_quill_draft).patch(update_quill_draft),
+        )
+        .route("/v1/worlds/{slug}/quill/drafts/{draft_id}/revisions", get(list_quill_revisions))
+        .route(
+            "/v1/worlds/{slug}/quill/drafts/{draft_id}/revisions/{version}/restore",
+            post(restore_quill_revision),
+        )
         .route("/v1/worlds/{slug}/eras", get(list_eras).post(create_era))
         .route("/v1/worlds/{slug}/document-types", get(list_document_types))
         .route(
@@ -1176,6 +1199,109 @@ async fn update_visual_tool_document(
         store::update_visual_tool_document(&state.db, account.id, &slug, &kind, document_id, input)
             .await?,
     ))
+}
+
+
+async fn list_quill_projects(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Path(slug): Path<String>,
+) -> Result<Json<Vec<quill::QuillProjectSummary>>, ApiError> {
+    let account = signed_in_account(&state.db, &headers).await?;
+    Ok(Json(quill::list_projects(&state.db, account.id, &slug).await?))
+}
+
+async fn create_quill_project(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Path(slug): Path<String>,
+    Json(input): Json<CreateProjectInput>,
+) -> Result<impl IntoResponse, ApiError> {
+    check_origin(&headers, &state)?;
+    let account = signed_in_account(&state.db, &headers).await?;
+    let project = quill::create_project(&state.db, account.id, &slug, input).await?;
+    Ok((StatusCode::CREATED, Json(project)))
+}
+
+async fn get_quill_project(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Path((slug, project_id)): Path<(String, Uuid)>,
+) -> Result<Json<quill::QuillProject>, ApiError> {
+    let account = signed_in_account(&state.db, &headers).await?;
+    Ok(Json(quill::get_project(&state.db, account.id, &slug, project_id).await?))
+}
+
+async fn create_quill_chapter(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Path((slug, project_id)): Path<(String, Uuid)>,
+    Json(input): Json<CreateChapterInput>,
+) -> Result<impl IntoResponse, ApiError> {
+    check_origin(&headers, &state)?;
+    let account = signed_in_account(&state.db, &headers).await?;
+    let chapter = quill::create_chapter(&state.db, account.id, &slug, project_id, input).await?;
+    Ok((StatusCode::CREATED, Json(chapter)))
+}
+
+async fn create_quill_draft(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Path((slug, project_id, chapter_id)): Path<(String, Uuid, Uuid)>,
+    Json(input): Json<CreateDraftInput>,
+) -> Result<impl IntoResponse, ApiError> {
+    check_origin(&headers, &state)?;
+    let account = signed_in_account(&state.db, &headers).await?;
+    let draft = quill::create_draft(
+        &state.db,
+        account.id,
+        &slug,
+        project_id,
+        chapter_id,
+        input,
+    )
+    .await?;
+    Ok((StatusCode::CREATED, Json(draft)))
+}
+
+async fn get_quill_draft(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Path((slug, draft_id)): Path<(String, Uuid)>,
+) -> Result<Json<quill::QuillDraft>, ApiError> {
+    let account = signed_in_account(&state.db, &headers).await?;
+    Ok(Json(quill::get_draft(&state.db, account.id, &slug, draft_id).await?))
+}
+
+async fn update_quill_draft(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Path((slug, draft_id)): Path<(String, Uuid)>,
+    Json(input): Json<UpdateDraftInput>,
+) -> Result<Json<quill::QuillDraft>, ApiError> {
+    check_origin(&headers, &state)?;
+    let account = signed_in_account(&state.db, &headers).await?;
+    Ok(Json(quill::update_draft(&state.db, account.id, &slug, draft_id, input).await?))
+}
+
+async fn list_quill_revisions(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Path((slug, draft_id)): Path<(String, Uuid)>,
+) -> Result<Json<Vec<quill::QuillDraftRevision>>, ApiError> {
+    let account = signed_in_account(&state.db, &headers).await?;
+    Ok(Json(quill::list_revisions(&state.db, account.id, &slug, draft_id).await?))
+}
+
+async fn restore_quill_revision(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Path((slug, draft_id, version)): Path<(String, Uuid, i64)>,
+    Json(input): Json<RestoreDraftInput>,
+) -> Result<Json<quill::QuillDraft>, ApiError> {
+    check_origin(&headers, &state)?;
+    let account = signed_in_account(&state.db, &headers).await?;
+    Ok(Json(quill::restore_revision(&state.db, account.id, &slug, draft_id, version, input).await?))
 }
 
 async fn list_card_templates(

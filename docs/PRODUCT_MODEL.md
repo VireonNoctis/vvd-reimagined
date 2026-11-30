@@ -87,6 +87,8 @@ A project is one instance of an app in a world. Its kind is the app id. A world 
 
 Quill and Wiki are examples of project kinds in the public docs. A project is not an era and does not fork the world's shared card set.
 
+For the Quill reconstruction, story metadata, chapters, named drafts and draft revisions are persisted as project-owned records scoped to the world. The first implementation deliberately stores plain text only. If world references are added, they must store canonical document ids and resolve the current authorized record; they must not embed copied card content. This is a reconstruction boundary, not a claim about vvd's private schema.
+
 ### App
 
 An app owns a route and a space. It can create/manage projects and host tools. The wiki reference explicitly defines a wiki as an app with site-oriented manifest fields that reads existing world documents.

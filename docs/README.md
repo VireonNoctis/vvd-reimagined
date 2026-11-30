@@ -14,7 +14,8 @@ This folder is the product and implementation reference for vvd Reimagined. It r
 - [Document types and templates](DOCUMENT_TYPES_AND_TEMPLATES.md) — registry and card templates.
 - [Visual tools](VISUAL_TOOLS.md) — Maps, Relation Trees, Canvas and Timeline.
 - [World Graph](WORLD_GRAPH.md) — mention matching, filters and saved layouts.
-- [Quill](QUILL.md) — stories, chapters, drafts, notes, audio and publishing.
+- [Quill](QUILL.md) — story/chapter/draft implementation, revision safety and remaining writing/publishing work.
+- [Quill persistence diagram](assets/quill-architecture.svg) — request path and Quill data model.
 - [Publishing and Wiki](PUBLISHING_AND_WIKI.md) — audiences and site publication.
 - [Workspace interactions](WORKSPACE_INTERACTIONS.md) — navigation and known workflows.
 - [Roadmap](ROADMAP.md) — dependency-aware implementation sequence.

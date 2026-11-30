@@ -86,11 +86,17 @@ Exit condition: a world can hold typed canonical records and resolve references 
 
 ## Phase 5 — Quill
 
-- Story project, cover, chapters and multiple drafts.
-- Rich-text editor and world-reference panel.
-- Mention linking, notes, anchored annotations and focus mode.
-- Per-draft history, audio and reader preview.
-- Chapter-level publishing and EPUB/PDF/DOCX export.
+- [x] Persist story projects and their first chapter/draft in one transaction.
+- [x] Add world-scoped chapter creation with stable identity and sequential ordering.
+- [x] Support multiple named drafts per chapter, including copying a draft as a starting point.
+- [x] Save plain-text drafts with row locking, optimistic versions and explicit conflict responses.
+- [x] Preserve the pre-save state in a per-draft revision log; restore creates a new version and the server retains the latest 100 snapshots.
+- [x] Add the first responsive three-region writing workspace, chapter/draft navigation, word metrics and focus mode.
+- [ ] Replace the plain-text surface with a documented, schema-versioned rich-text editor.
+- [ ] Add cover/media, chapter rename/reorder, side-by-side writing and persisted panel preferences.
+- [ ] Add canonical world-reference lookup/linking, mention resolution and Entity Detection.
+- [ ] Add notes, stable passage annotations, styling and a complete undo/redo model.
+- [ ] Add paragraph/chapter audio, reader preview, chapter-level publication and verified EPUB/PDF/DOCX exports.
 
 ## Phase 6 — Collaboration and Workshop
 

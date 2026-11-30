@@ -13,6 +13,7 @@ Evidence labels: **A** current developer docs; **B** product/store listing; **C*
 - Named eras with sparse inheritance and personal graph layouts.
 - WebGL World Graph with typed-reference and inferred-mention edges, filters and evidence excerpts.
 - Persisted Map, Relation Tree, Canvas and Timeline documents with same-world reference validation and optimistic saves.
+- Quill story projects with ordered chapter creation, isolated named drafts, version-checked plain-text saves and recoverable per-draft revision history.
 - Rust/Axum API, PostgreSQL migrations, authentication hardening and CI checks.
 
 ## Tutorial-verified product scope
@@ -43,7 +44,7 @@ The [social/community dossier](SOCIAL_MEDIA_AND_COMMUNITY_RESEARCH.md) adds firs
 - **Relation Trees:** nodes, typed edges and position variants exist. Relationship-type presets, endpoint reconnection, solid/dashed/dotted styles, line junctions, custom icons and annotations remain gaps.
 - **Canvas:** object/group/drawing foundations exist. Page presets, complete shape authoring, embedded Map/Graph objects, draggable notes and all import paths remain open.
 - **Wiki:** no working Wiki editor/reader yet. Multiple independent Wikis, visibility modes, manual/type grouping, themes, fonts, search, Shell/Terminal layouts, custom domains and synced direct editing remain open.
-- **Quill:** not implemented. Story/cover, chapters/drafts, rich-text editor, context panel, prose-to-card linking, notes/effects, audio, reader previews, formatted exports and publication remain open.
+- **Quill:** the first persistent writing slice now covers story creation, chapter creation, multiple named drafts, plain-text editing, optimistic saves and bounded revision restore. Cover/media, chapter rename/reorder and side-by-side editing, rich text, world-reference linking, notes/anchored annotations, audio, reader previews, formatted exports and publication remain open.
 - **Tool ecosystem:** no Explore/Library/Workshop model, extension sandbox, tool submission review pipeline, tool manifests or server-enforced tool permission system.
 - **Dictionary/Campaigns/Trade Routes:** not implemented as complete connected tools.
 - **Trust:** revision history and archive exist, but full user-controlled world export/import, portable schema/assets, documented backup/restore and service-continuity process remain open.

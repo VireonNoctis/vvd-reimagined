@@ -3,6 +3,7 @@ pub mod config;
 pub mod error;
 pub mod media;
 pub mod models;
+pub mod quill;
 pub mod store;
 
 use sqlx::PgPool;

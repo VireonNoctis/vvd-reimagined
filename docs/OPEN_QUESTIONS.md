@@ -38,6 +38,8 @@ This is the active list of product and implementation unknowns. Close an item on
 
 ## Quill
 
+The reconstruction now has a persistent plain-text baseline: world-scoped story projects, ordered chapters, separate named drafts, explicit optimistic saves and bounded per-draft revision restore. The questions below remain open for source-product verification or for features outside that baseline; they are not claims about the private implementation.
+
 - [ ] What editor engine and rich-text schema are used?
 - [ ] Can two people edit the same chapter/draft concurrently?
 - [ ] Can drafts be renamed, duplicated, compared or merged?

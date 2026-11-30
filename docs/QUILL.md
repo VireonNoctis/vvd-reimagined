@@ -104,6 +104,37 @@ This is a reconstruction proposal, not a claim about vvd's private schema.
 | Audio attachment | Audio asset and playback scope: paragraph or chapter |
 | Publication snapshot | Reader-visible content and style version |
 
+## Current reconstruction implementation
+
+The initial Quill slice is live in the reconstruction when the Rust API is configured. It is intentionally narrower than the product evidence above:
+
+- A world member can create a story with its first chapter and first draft in one database transaction.
+- Chapters are appended in a stable per-story order. Each new chapter starts with its own Draft 1.
+- A chapter can hold multiple uniquely named drafts. A new draft may start empty or copy the selected draft's text; subsequent edits remain isolated.
+- The writing surface stores plain text, with a 500,000-character server/database limit. Word count is derived from the stored body.
+- Saves require the version read by the editor. The server locks the draft row, returns 409 Conflict for stale versions, and never reports a failed write as saved.
+- Before a changed save, the previous name/body snapshot is persisted. Restore writes the selected snapshot as a new version and preserves the state being replaced. The latest 100 snapshots are retained per draft.
+- Reads require world membership. Mutations require the world write role and the same-origin request check.
+
+API surface:
+- GET/POST /v1/worlds/{slug}/quill/projects
+- GET /v1/worlds/{slug}/quill/projects/{project_id}
+- POST /v1/worlds/{slug}/quill/projects/{project_id}/chapters
+- POST /v1/worlds/{slug}/quill/projects/{project_id}/chapters/{chapter_id}/drafts
+- GET/PATCH /v1/worlds/{slug}/quill/drafts/{draft_id}
+- GET /v1/worlds/{slug}/quill/drafts/{draft_id}/revisions
+- POST /v1/worlds/{slug}/quill/drafts/{draft_id}/revisions/{version}/restore
+
+The first editor has a chapter/draft rail, writing column and draft inspector with word/character/reading-time metrics and revision restore. Focus Mode hides the rails. Ctrl/Cmd+S invokes an explicit save. Unsaved text is retained in the editor on a version conflict and can be copied before reloading.
+
+This is a functioning plain-text foundation, not rich-text parity. No editor package or document-block schema has been selected because the reference's exact rich-text model, embeds and collaboration semantics remain unverified. Cover art, chapter rename/reorder, linked world context, notes, audio, reader output, EPUB/PDF/DOCX export and publication are not implemented by this slice.
+
+### Data flow and persistence boundary
+
+![Quill request path and persisted story records](assets/quill-architecture.svg)
+
+The diagram describes this reconstruction's implemented request path and tables, not vvd's private infrastructure.
+
 ## Acceptance criteria
 
 - A user can create a story project and edit its cover.
